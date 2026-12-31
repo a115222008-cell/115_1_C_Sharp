@@ -1,0 +1,62 @@
+﻿using System.Windows.Forms;
+
+namespace PrintShop
+{
+    public partial class Form1 : Form
+    {
+        public Form1()
+        {
+            InitializeComponent();
+        }
+
+        private void Form1_Load(object sender, System.EventArgs e)
+        {
+
+            if (blackAndWhiteRadioButton.Checked)
+            {
+                if (copies < 30)
+                {
+                    unitPrice = 2;
+                }
+                else
+                {
+                    unitPrice = 1;
+                }
+            }
+            else
+            {
+                unitPrice = 5;
+            }
+
+            int bindingFee;
+
+            if (bindingCheckBox.Checked)
+            {
+                bindingFee = 10;
+            }
+            else
+            {
+                bindingFee = 0;
+            }
+
+            int total = copies * unitPrice + bindingFee;
+
+            errorLabel.Text = "";
+            unitPriceLabel.Text = unitPrice.ToString() + " 元";
+            bindingFeeLabel.Text = bindingFee.ToString() + " 元";
+            totalLabel.Text = total.ToString() + " 元";
+        }
+
+        private void clearButton_Click(object sender, System.EventArgs e)
+        {
+            copiesTextBox.Text = "";
+            blackAndWhiteRadioButton.Checked = true;
+            colorRadioButton.Checked = false;
+            bindingCheckBox.Checked = false;
+            errorLabel.Text = "";
+            unitPriceLabel.Text = "—";
+            bindingFeeLabel.Text = "—";
+            totalLabel.Text = "—";
+        }
+    }
+}

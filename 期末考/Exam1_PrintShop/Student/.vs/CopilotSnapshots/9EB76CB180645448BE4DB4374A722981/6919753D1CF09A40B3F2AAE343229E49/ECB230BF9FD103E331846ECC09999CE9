@@ -1,0 +1,21 @@
+﻿namespace PrintShop
+{
+    partial class Form1
+    {
+        private void InitializeComponent()
+        {
+            SuspendLayout();
+            // 
+            // Form1
+            // 
+            AutoScaleDimensions = new System.Drawing.SizeF(11F, 23F);
+            AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            ClientSize = new System.Drawing.Size(1257, 690);
+            Margin = new System.Windows.Forms.Padding(5, 5, 5, 5);
+            Name = "Form1";
+            Text = "Form1";
+            Load += Form1_Load;
+            ResumeLayout(false);
+        }
+    }
+}
